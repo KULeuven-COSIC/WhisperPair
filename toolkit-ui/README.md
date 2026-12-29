@@ -96,7 +96,7 @@ Clicking this button will attempt to read the Model ID.
 Note that many devices do not correctly implement this characteristic, returning invalid Model IDs.
 Alternatively, you can manually set the device's Model ID by pressing the "Set Model ID" button and entering a value manually.
 Devices that were evaluated during our tests can be selected, or a custom value can be entered.
-A complete list of Fast Pair compatible devices is included in the root of this repository.
+A complete list of Fast Pair-compatible devices is included in the root of this repository.
 
 Once a Model ID has been set, metadata about the device will be shown in the device details.
 
@@ -118,7 +118,7 @@ After the attack has been completed, its duration will be displayed.
 #### Task management
 
 Sometimes, an attack or pairing may take longer than expected.  
-You can cancel an attack or pairing by clicking the "Cancel" button in the corresponding dialog.
+You can cancel an attack or pairing by clicking the "Cancel" button in the corresponding dialogue.
 If you reloaded the UI during an attack or pairing, you can use the task manager to cancel instead.
 
 In the top right-hand side of the screen, the second button from the right will display the task status.
@@ -136,7 +136,7 @@ If the server hangs due to a pending task that can't be cancelled, try [resettin
 In some cases, the Bluetooth adapter may get "stuck" in a "bad state".
 The easiest solution to this problem is resetting the Bluetooth adapter.
 To perform a reset, open the troubleshooting menu by pressing the wrench icon on the top right-hand side of the screen.
-Then, select "Reset BLE adapter" and confirm the reset by clicking "Reset" in the dialog.
+Then, select "Reset BLE adapter" and confirm the reset by clicking "Reset" in the dialogue.
 
 If a fatal error occurs and the server has to shut down, the `start.sh` scripts will automatically restart the server.
 

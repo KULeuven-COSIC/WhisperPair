@@ -1,0 +1,52 @@
+cff-version: 1.2.0
+message: "If you use WhisperPair, please cite the paper listed under preferred-citation."
+title: "WhisperPair"
+abstract: >-
+  WhisperPair is a testing harness for Google Fast Pair accessories. It tests
+  whether an accessory enforces the pairing state predicate, rejects reused
+  nonces and resists an invalid curve attack. It is the artefact of the IEEE
+  S&P 2026 paper "One Tap to Hijack Them All: A Security Analysis of the
+  Google Fast Pair Protocol".
+type: software
+authors:
+  - given-names: Sayon
+    family-names: Duttagupta
+    orcid: "https://orcid.org/0000-0002-3495-4641"
+  - given-names: Seppe
+    family-names: Wyns
+  - given-names: Nikola
+    family-names: Antonijević
+  - given-names: Dave
+    family-names: Singelée
+  - given-names: Bart
+    family-names: Preneel
+license: CC-BY-4.0
+repository-code: "https://github.com/KULeuven-COSIC/WhisperPair"
+url: "https://whisperpair.eu"
+keywords:
+  - Google Fast Pair
+  - Bluetooth
+  - Bluetooth Low Energy
+  - wireless security
+  - CVE-2025-36911
+preferred-citation:
+  type: conference-paper
+  title: "One Tap to Hijack Them All: A Security Analysis of the Google Fast Pair Protocol"
+  authors:
+    - given-names: Sayon
+      family-names: Duttagupta
+    - given-names: Seppe
+      family-names: Wyns
+    - given-names: Nikola
+      family-names: Antonijević
+    - given-names: Dave
+      family-names: Singelée
+    - given-names: Bart
+      family-names: Preneel
+  collection-title: "2026 IEEE Symposium on Security and Privacy (SP)"
+  conference:
+    name: "IEEE Symposium on Security and Privacy"
+  publisher:
+    name: "IEEE"
+  doi: "10.1109/SP63933.2026.00210"
+  year: 2026

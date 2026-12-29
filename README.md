@@ -1,17 +1,54 @@
-# WhisperPair: Testing Harness for Google Fast Pair
+<div align="center">
+
+# WhisperPair
+
+### Testing Harness for Google Fast Pair
 
 [![Venue](https://img.shields.io/badge/IEEE%20S%26P-2026-blue)](https://sp2026.ieee-security.org/)
-[![License: CC BY 4.0](https://img.shields.io/badge/License-CC--BY--4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
+[![CVE](https://img.shields.io/badge/CVE-2025--36911-red)](https://www.cve.org/CVERecord?id=CVE-2025-36911)
+![Artefact](https://img.shields.io/badge/Artefact-Reproduced-brightgreen)
+[![Licence: CC BY 4.0](https://img.shields.io/badge/Licence-CC%20BY%204.0-lightgrey)](https://creativecommons.org/licenses/by/4.0/)
+[![Paper DOI](https://img.shields.io/badge/Paper%20DOI-10.1109%2FSP63933.2026.00210-orange)](https://doi.org/10.1109/SP63933.2026.00210)
+[![RDR DOI](https://img.shields.io/badge/RDR%20DOI-10.48804%2FCD30CC-orange)](https://doi.org/10.48804/CD30CC)
 [![OS](https://img.shields.io/badge/Server-Linux%20%28BlueZ%29-green)](#setup-and-requirements)
-[![Hardware](https://img.shields.io/badge/Requires-Bluetooth%20Adapter-orange)](#setup-and-requirements)
+[![Hardware](https://img.shields.io/badge/Requires-Bluetooth%20Adapter-blueviolet)](#setup-and-requirements)
 [![Website](https://img.shields.io/badge/Website-whisperpair.eu-black)](https://whisperpair.eu)
-> A practical tool to test whether Google Fast Pair devices are vulnerable to pairing, account-binding, and protocol-level attacks.
+
+A practical tool to test whether Google Fast Pair devices are vulnerable to pairing, account-binding, and protocol-level attacks.
+
+</div>
 
 This repository provides the WhisperPair testing harness, a tool for evaluating the security of Google Fast Pair devices. It is designed for both researchers and practitioners to reproduce our findings and to test their own devices.
 
 For an overview of the project, affected devices, and additional context, please visit [our website](https://whisperpair.eu).
 
-This repository also contains the artefact for the paper **One Tap to Hijack Them All: A Security Analysis of the Google Fast Pair Protocol**, which appeared at `IEEE S&P (Oakland) 2026`.
+This repository also contains the artefact for the paper **One Tap to Hijack Them All: A Security Analysis of the Google Fast Pair Protocol**, which appeared at IEEE S&P (Oakland) 2026.
+
+With WhisperPair you can
+
+- scan for nearby Fast Pair accessories and read or set their Model ID,
+- test whether an accessory enforces the pairing state predicate, the check whose absence allows the hijack (CVE-2025-36911),
+- check whether it rejects messages with reused nonces,
+- test whether it is vulnerable to an invalid curve attack,
+- where the predicate is not enforced, complete a Bluetooth pairing and write an account key, and
+- run the UI and the server on one Linux machine or on separate hosts.
+
+## Contents
+
+- [Citation](#citation)
+- [Disclaimer and Responsible Use](#disclaimer-and-responsible-use)
+- [Setup and Requirements](#setup-and-requirements)
+  - [Prerequisites](#prerequisites)
+  - [Quick Setup](#quick-setup)
+  - [Running the UI and server on different hosts](#running-the-ui-and-server-on-different-hosts)
+  - [Manual Server Setup](#manual-server-setup)
+  - [Manual UI Setup](#manual-ui-setup)
+- [Usage](#usage)
+  - [Selecting a device](#selecting-a-device)
+  - [UI Manual](#ui-manual)
+- [Results and evaluated devices](#results-and-evaluated-devices)
+- [See also](#see-also)
+- [Acknowledgements](#acknowledgements)
 
 ## Citation
 
@@ -28,6 +65,8 @@ The full version of the paper can be found [here](https://cosicdatabase.esat.kul
 }
 
 ```
+
+`CITATION.cff` holds the same information for GitHub's "Cite this repository" button.
 
 ## Disclaimer and Responsible Use
 
@@ -60,14 +99,14 @@ A Linux machine with [BlueZ](https://www.bluez.org), [Node.js](https://nodejs.or
 
 #### Node.js
 
-We highly recommend using the current Long-Term-Support (LTS) version of Node.js (v24.14.0).  
+We highly recommend using the current Long-Term Support (LTS) version of Node.js (v24.14.0).  
 We have ensured that the toolkit works using this version.
-Older versions may work up to v18, but older versions will likely crash or produce unexpected results.
+Versions down to v18 may work, but older versions will likely crash or produce unexpected results.
 
 ##### `nvm.sh`
 
 If you use [nvm](https://github.com/nvm-sh/nvm/tree/master) to manage your installed Node.js versions, you have to make sure that `root` has access to the `nvm`-managed Node.js version as well.  
-As explained in [this StackOverflow post](https://stackoverflow.com/a/40078875), you might need to create a new symbolic link.
+As explained in [this Stack Overflow post](https://stackoverflow.com/a/40078875), you might need to create a new symbolic link.
 
 ```bash
 # Source - https://stackoverflow.com/a/40078875
@@ -84,7 +123,7 @@ sudo ln -s "$NVM_DIR/versions/node/$(nvm version)/bin/npx" "/usr/local/bin/npx"
 
 If Node.js is also installed using an external package manager, the version available to `sudo` may be different from the one used by `nvm`.  
 You can check this by comparing the output of `node -v` and `sudo node -v`.  
-While we recommend Node.js LTS v24, the server should be able to function correctly up until v18.
+While we recommend Node.js LTS v24, the server should be able to function correctly down to v18.
 
 ##### `pnpm`
 
@@ -98,7 +137,7 @@ corepack enable
 
 The harness also requires `hcitool` and `l2ping`.  
 Depending on your Linux distribution, `hcitool` might not be available. You might have to install `bluez-deprecated-tools`.  
-It remains preinstalled on the latest Raspberry Pi OS Lite version at the time of writing. (1 Oct 2025)
+It remains preinstalled on the latest Raspberry Pi OS Lite version at the time of writing (1 October 2025).
 
 If the Bluetooth adapter is not powered on, the server will attempt to use `rfkill` to turn it on.  
 Testing the Audio Switch extension requires `rfcomm`.
@@ -153,12 +192,12 @@ The UI should now be reachable at [http://localhost:3000](http://localhost:3000)
 ### Manual Server Setup
 
 As an alternative to using the `build.sh` and `start.sh` scripts, you can also build and start the server manually.
-Detailed instructions on how to perform these steps are located in the [`toolkit-server` README](./toolkit-server/README.md)
+Detailed instructions on how to perform these steps are located in the [`toolkit-server` README](./toolkit-server/README.md).
 
 ### Manual UI Setup
 
 As an alternative to using the `build.sh` and `start.sh` scripts, you can also build and start the UI manually.
-Detailed instructions on how to perform these steps are located in the [`toolkit-ui` README](./toolkit-ui/README.md)
+Detailed instructions on how to perform these steps are located in the [`toolkit-ui` README](./toolkit-ui/README.md).
 
 ## Usage
 
@@ -220,7 +259,7 @@ Clicking this button will attempt to read the Model ID.
 Note that many devices do not correctly implement this characteristic, returning invalid Model IDs.
 Alternatively, you can manually set the device's Model ID by pressing the "Set Model ID" button and entering a value manually.
 Devices that were evaluated during our tests can be selected, or a custom value can be entered.
-A complete list of Fast Pair compatible devices is included in the root of this repository.
+A complete list of Fast Pair-compatible devices is included in the root of this repository.
 
 Once a Model ID has been set, metadata about the device will be shown in the device details.
 
@@ -242,7 +281,7 @@ After the attack has been completed, its duration will be displayed.
 #### Task management
 
 Sometimes, an attack or pairing may take longer than expected.  
-You can cancel an attack or pairing by clicking the "Cancel" button in the corresponding dialog.
+You can cancel an attack or pairing by clicking the "Cancel" button in the corresponding dialogue.
 If you reloaded the UI during an attack or pairing, you can use the task manager to cancel instead.
 
 In the top right-hand side of the screen, the second button from the right will display the task status.
@@ -260,7 +299,7 @@ If the server hangs due to a pending task that can't be cancelled, try [resettin
 In some cases, the Bluetooth adapter may get "stuck" in a "bad state".
 The easiest solution to this problem is resetting the Bluetooth adapter.
 To perform a reset, open the troubleshooting menu by pressing the wrench icon on the top right-hand side of the screen.
-Then, select "Reset BLE adapter" and confirm the reset by clicking "Reset" in the dialog.
+Then, select "Reset BLE adapter" and confirm the reset by clicking "Reset" in the dialogue.
 
 If a fatal error occurs and the server has to shut down, the `start.sh` script will automatically restart the server.
 
@@ -299,6 +338,10 @@ This happens very rarely, and the `./start.sh` script should automatically resta
 
 If you're looking for Fast Pair-compatible devices, you can use the [Model IDs list](./model_ids.csv) to view all Fast Pair-certified devices.
 
-## Acknowledgments
+## See also
 
-This work was supported by the Flemish Government through the Cybersecurity Research Program with grant number VOEWICS02.
+[MoseyKit](https://github.com/KULeuven-COSIC/MoseyKit), COSIC's security toolkit for Google's AirDrop interoperability in Android (USENIX Security 2027).
+
+## Acknowledgements
+
+This work was supported by the Flemish Government through the Cybersecurity Research Program, grant number VOEWICS02.

@@ -21,14 +21,14 @@ To interact with the server, use the [`toolkit-ui`](../toolkit-ui/).
 corepack enable
 ```
 
-3. `bluez` and `bluez-utils` may need to be installed
+3. `bluez` and `bluez-utils` may need to be installed.
 
 ```bash
 sudo apt install bluez bluez-utils
 ```
 
 > [!NOTE]
-> **Legacy Tools:** The harness also requires `hcitool` and `l2ping`. Depending on your Linux distribution, `hcitool` might not be available. You might have to install `bluez-deprecated-tools`. It remains preinstalled on the latest Raspberry Pi OS Lite version at the time of writing. (1 Oct 2025)
+> **Legacy Tools:** The harness also requires `hcitool` and `l2ping`. Depending on your Linux distribution, `hcitool` might not be available. You might have to install `bluez-deprecated-tools`. It remains preinstalled on the latest Raspberry Pi OS Lite version at the time of writing (1 October 2025).
 
 4. Ensure Bluetooth is enabled:
 
